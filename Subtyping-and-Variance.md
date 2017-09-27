@@ -1,5 +1,14 @@
 Unofficial/unsupported notes (i.e. changes to the implementation may affect what follows):
 
+### Subtyping
+
+To extend a language with subtyping, one needs to:
+* override `current-typecheck-relation`, which seems to be the `⊑` relation, possibly using variances to automatically derive a subtyping relation between the existing type constructors
+* make sure all type constructors properly use `#:arg-variances`
+* override `current-join`, using variances in the same way
+* possibly override `current-check-relation`?
+* For the languages `mlish.rkt` and `infer.rkt`, it would be desirable to extend inference of polymorphic arguments so that it works as expected without the need to explicitly up-cast arguments (I (@jsmaniac) am working on something for `mlish.rkt`, ping me for more info).
+
 ### Variance
 
 * The documented `#:arg-variances` allows a type declared using `define-type-constructor` to compute the variance for each argument position.
