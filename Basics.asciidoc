@@ -18,7 +18,7 @@ Save this file in a package (`raco pkg new mypkg` on the command-line and save a
 (blah (list 1 2 3) #t) ;; Can also use the things defined by mlish.
 ```
 
-To get the type of an expression at compile-time:
+### To get the type of an expression at compile-time
 
 ```
 (define-typed-syntax (get-type e) ≫
